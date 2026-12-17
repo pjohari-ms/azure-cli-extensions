@@ -997,7 +997,8 @@ def cli_cosmosdb_update(client,
                         enable_prpp_autoscale=None,
                         enable_partition_merge=None,
                         capacity_mode=None,
-                        soft_delete_configuration=None):
+                        soft_delete_configuration=None,
+                        enable_embedding_generator=None):
     """Update an existing Azure Cosmos DB database account. """
     existing = client.get(resource_group_name, account_name)
 
@@ -1091,7 +1092,8 @@ def cli_cosmosdb_update(client,
         enable_per_region_per_partition_autoscale=enable_prpp_autoscale,
         enable_partition_merge=enable_partition_merge,
         capacity_mode=capacity_mode,
-        soft_delete_configuration=soft_delete_configuration)
+        soft_delete_configuration=soft_delete_configuration,
+        enable_embedding_generator=enable_embedding_generator)
 
     async_docdb_update = client.begin_update(resource_group_name, account_name, params)
     docdb_account = async_docdb_update.result()
