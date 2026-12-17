@@ -21,11 +21,24 @@ class CosmosDBEmbeddingSourceScenarioTest(ScenarioTest):
             'account': self.create_random_name('embeddingsource', 20),
             'database': self.create_random_name('database', 20),
             'container': self.create_random_name('container', 20),
+            'sub': self.get_subscription_id(),
             'policy': os.path.join(
                 TEST_DIR, 'vector-embedding-policy.json').replace('\\', '\\\\'),
         })
 
-        self.cmd('cosmosdb create -g {rg} -n {account}')
+        account = self.cmd(
+            'cosmosdb create -g {rg} -n {account} '
+            '--backup-policy-type Continuous '
+            '--capabilities EnableNoSQLVectorSearch').get_output_in_json()
+        self.kwargs['account_id'] = account['id']
+        self.cmd(
+            'resource update --ids {account_id} '
+            '--set properties.enableAllVersionsAndDeletesChangeFeed=true '
+            '--api-version 2026-09-01-preview')
+        self.cmd(
+            'resource update --ids {account_id} '
+            '--set properties.enableEmbeddingGenerator=true '
+            '--api-version 2026-09-01-preview')
         self.cmd('cosmosdb sql database create -g {rg} -a {account} -n {database}')
         container_create = self.cmd(
             'cosmosdb sql container create -g {rg} -a {account} -d {database} '
