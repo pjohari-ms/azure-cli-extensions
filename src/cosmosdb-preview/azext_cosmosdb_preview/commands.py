@@ -57,7 +57,7 @@ def load_command_table(self, _):
         client_factory=cf_mongo_db_resources)
 
     cosmosdb_sql_sdk = CliCommandType(
-        operations_tmpl='azure.mgmt.cosmosdb.operations#SqlResourcesOperations.{}',
+        operations_tmpl='azext_cosmosdb_preview.vendored_sdks.azure_mgmt_cosmosdb.operations#SqlResourcesOperations.{}',
         client_factory=cf_sql_resources)
 
     cosmosdb_rbac_table_sdk = CliCommandType(
@@ -119,6 +119,7 @@ def load_command_table(self, _):
     with self.command_group('cosmosdb sql container', cosmosdb_sql_sdk, client_factory=cf_sql_resources) as g:
         g.custom_command('create', 'cli_cosmosdb_sql_container_create')
         g.custom_command('update', 'cli_cosmosdb_sql_container_update')
+        g.show_command('show', 'get_sql_container')
 
     with self.command_group('cosmosdb table role definition', cosmosdb_rbac_table_sdk, client_factory=cf_table_resources) as g:
         g.custom_command('create', 'cli_cosmosdb_table_role_definition_create')
@@ -322,7 +323,7 @@ def load_command_table(self, _):
 
     # Merge partitions for Sql containers
     cosmosdb_sql_sdk = CliCommandType(
-        operations_tmpl='azure.mgmt.cosmosdb.operations#SqlResourcesOperations.{}',
+        operations_tmpl='azext_cosmosdb_preview.vendored_sdks.azure_mgmt_cosmosdb.operations#SqlResourcesOperations.{}',
         client_factory=cf_sql_resources)
 
     with self.command_group('cosmosdb sql container', cosmosdb_sql_sdk, client_factory=cf_sql_resources) as g:
