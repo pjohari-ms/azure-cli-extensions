@@ -504,7 +504,7 @@ def cli_cosmosdb_managed_cassandra_cluster_deallocate(client,
                                                       cluster_name,
                                                       force='false'):
     """Deallocate Azure Managed Cassandra Cluster"""
-    return client.begin_deallocate(resource_group_name, cluster_name, force)
+    return client.begin_deallocate(resource_group_name, cluster_name, x_ms_force_deallocate=force)
 
 
 def cli_cosmosdb_managed_cassandra_cluster_show_backup(client,
